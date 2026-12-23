@@ -4,215 +4,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>T&T Beauty Supply | Beauty Starts Here</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <title>T&T Beauty Supply | Your Beauty, Your Style</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
-
 <body>
 
-  <!-- Announcement Bar -->
-  <div class="announcement">
-    Welcome to T&T Beauty Supply — Your Beauty, Our Passion
+  <div class="announcement-bar">
+    BEAUTY ESSENTIALS IN ONE PLACE · STORE PICKUP AVAILABLE
   </div>
 
-  <!-- Header -->
-  <header class="header">
-    <a href="#" class="logo">
-      <span class="logo-mark">T&T</span>
-      <span>T&T Beauty Supply</span>
-    </a>
+  <header class="site-header">
+    <a href="#" class="logo">T&T<span> BEAUTY SUPPLY</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-      ☰
-    </button>
-
-    <nav class="navigation" id="navigation">
+    <nav class="main-nav" id="mainNav">
       <a href="#home">Home</a>
+      <a href="#shop">Shop All</a>
       <a href="#categories">Categories</a>
-      <a href="#products">Products</a>
-      <a href="#about">About Us</a>
+      <a href="#new-arrivals">New Arrivals</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <a href="#contact" class="header-button">Visit Our Store</a>
+    <div class="header-actions">
+      <button class="icon-button" id="cartButton" aria-label="Open shopping cart">
+        <span>Bag</span> <span id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-content">
-        <span class="eyebrow">YOUR NEIGHBORHOOD BEAUTY STORE</span>
-
-        <h1>
-          Your Beauty.<br>
-          Your Confidence.<br>
-          <span>Our Passion.</span>
-        </h1>
-
+        <p class="eyebrow">WELCOME TO T&T BEAUTY SUPPLY</p>
+        <h1>Your Beauty.<br>Your Style.</h1>
         <p>
-          Discover beauty essentials, quality hair products,
-          wigs, styling tools and cosmetics to express your
-          unique beauty.
+          Discover hair care, wigs, extensions, makeup and
+          everyday beauty essentials.
         </p>
-
-        <div class="hero-buttons">
-          <a href="#categories" class="primary-button">Explore Products</a>
-          <a href="#contact" class="secondary-button">Visit Our Store</a>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85"
-          alt="Beauty products and makeup"
-        >
+        <a href="#shop" class="primary-button">SHOP ALL PRODUCTS</a>
       </div>
     </section>
 
-    <!-- Categories -->
-    <section class="section" id="categories">
+    <section class="search-section">
+      <label for="productSearch">Find your beauty essentials</label>
+      <input
+        type="search"
+        id="productSearch"
+        placeholder="Search products, brands or SKU..."
+      >
+    </section>
+
+    <section class="categories-section" id="categories">
       <div class="section-heading">
-        <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+        <p class="eyebrow">EXPLORE OUR STORE</p>
         <h2>Shop by Category</h2>
-        <p>Everything you need to look and feel beautiful.</p>
+        <p>Find exactly what you need.</p>
       </div>
 
       <div class="category-grid">
-        <a href="#products" class="category-card">
-          <div class="category-icon">✦</div>
+        <a href="#shop" class="category-card" data-category-link="Hair Care">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" alt="Hair care products">
           <h3>Hair Care</h3>
-          <p>Care for every hair type</p>
+          <span>Explore products →</span>
         </a>
 
-        <a href="#products" class="category-card">
-          <div class="category-icon">✧</div>
+        <a href="#shop" class="category-card" data-category-link="Wigs & Extensions">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" alt="Hair and beauty">
           <h3>Wigs & Extensions</h3>
-          <p>Discover your next look</p>
+          <span>Explore products →</span>
         </a>
 
-        <a href="#products" class="category-card">
-          <div class="category-icon">✿</div>
+        <a href="#shop" class="category-card" data-category-link="Makeup">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80" alt="Makeup products">
           <h3>Makeup</h3>
-          <p>Beauty in every detail</p>
+          <span>Explore products →</span>
         </a>
 
-        <a href="#products" class="category-card">
-          <div class="category-icon">◇</div>
-          <h3>Styling Tools</h3>
-          <p>Style with confidence</p>
+        <a href="#shop" class="category-card" data-category-link="Tools & Accessories">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80" alt="Beauty tools">
+          <h3>Tools & Accessories</h3>
+          <span>Explore products →</span>
         </a>
       </div>
     </section>
 
-    <!-- Featured Products -->
-    <section class="section featured-section" id="products">
+    <section class="shop-section" id="shop">
       <div class="section-heading">
-        <span class="eyebrow">BEAUTY ESSENTIALS</span>
-        <h2>Explore Our Products</h2>
-        <p>Discover products for your everyday beauty routine.</p>
+        <p class="eyebrow">DISCOVER YOUR FAVOURITES</p>
+        <h2>Shop Our Products</h2>
+        <p>Browse our beauty collection.</p>
       </div>
 
-      <div class="product-grid">
-        <div class="product-card">
-          <img
-            src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
-            alt="Skincare products"
-          >
-          <div class="product-info">
-            <h3>Beauty & Skincare</h3>
-            <p>Explore our skincare collection.</p>
-          </div>
+      <div class="shop-controls">
+        <div id="categoryFilters" class="category-filters">
+          <button class="filter-button active" data-category="All">All</button>
+          <button class="filter-button" data-category="Hair Care">Hair Care</button>
+          <button class="filter-button" data-category="Hair Color">Hair Color</button>
+          <button class="filter-button" data-category="Wigs & Extensions">Wigs & Extensions</button>
+          <button class="filter-button" data-category="Styling Products">Styling Products</button>
+          <button class="filter-button" data-category="Makeup">Makeup</button>
+          <button class="filter-button" data-category="Skin Care">Skin Care</button>
+          <button class="filter-button" data-category="Tools & Accessories">Tools & Accessories</button>
         </div>
 
-        <div class="product-card">
-          <img
-            src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"
-            alt="Makeup products"
-          >
-          <div class="product-info">
-            <h3>Makeup Essentials</h3>
-            <p>Find your beauty favourites.</p>
-          </div>
-        </div>
+        <label>
+          Sort:
+          <select id="sortProducts">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
 
-        <div class="product-card">
-          <img
-            src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80"
-            alt="Hair styling products"
-          >
-          <div class="product-info">
-            <h3>Hair Styling</h3>
-            <p>Products for your perfect style.</p>
-          </div>
-        </div>
+      <p id="productCount">Products</p>
+      <div class="product-grid" id="productGrid"></div>
+      <p id="emptyMessage" hidden>No products found. Try another search.</p>
+    </section>
+
+    <section class="promo-section" id="new-arrivals">
+      <div>
+        <p class="eyebrow">SOMETHING NEW IS HERE</p>
+        <h2>Discover Your Next Beauty Favourite.</h2>
+        <p>Explore new arrivals and refresh your beauty routine.</p>
+        <a href="#shop" class="primary-button">EXPLORE THE COLLECTION</a>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="about-section" id="about">
-      <div class="about-content">
-        <span class="eyebrow">WELCOME TO T&T BEAUTY SUPPLY</span>
-        <h2>Beauty, Quality & Confidence</h2>
-        <p>
-          We welcome you to explore our beauty and hair care
-          collections. Visit our store and let us help you find
-          products that suit your beauty needs.
-        </p>
-        <a href="#contact" class="primary-button">Find Our Store</a>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact">
-      <div class="section-heading">
-        <span class="eyebrow">COME SAY HELLO</span>
-        <h2>Visit T&T Beauty Supply</h2>
-        <p>We look forward to welcoming you.</p>
-      </div>
-
-      <div class="contact-details">
-        <div>
-          <h3>Our Address</h3>
-          <p>144 Belgrade Ave, Boston, MA 02131</p>
-        </div>
-
-        <div>
-          <h3>Call Us</h3>
-          <a href="tel:6177088018">(617) 708-8018</a>
-        </div>
-
-        <div>
-          <h3>Email Us</h3>
-          <a href="mailto:tandtbeautysupply22@gmail.com">
-            tandtbeautysupply22@gmail.com
-          </a>
-        </div>
-      </div>
-
+    <section class="contact-section" id="contact">
+      <p class="eyebrow">COME VISIT US</p>
+      <h2>Visit T&T Beauty Supply</h2>
+      <p>144 Belgrade Ave, Boston, MA 02131</p>
+      <p>Phone: (617) 708-8018</p>
+      <p>Email: tandtbeautysupply22@gmail.com</p>
       <a
-        class="primary-button"
-        href="https://maps.google.com/?q=144+Belgrade+Ave+Boston+MA+02131"
+        href="https://www.google.com/maps/search/?api=1&query=144+Belgrade+Ave+Boston+MA+02131"
         target="_blank"
         rel="noopener noreferrer"
-      >
-        Get Directions
-      </a>
+      >GET DIRECTIONS →</a>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <h2>T&T Beauty Supply</h2>
-    <p>Your Beauty. Your Confidence. Our Passion.</p>
+  <footer class="site-footer">
+    <a href="#home" class="logo">T&T<span> BEAUTY SUPPLY</span></a>
+    <p>Your beauty. Your style.</p>
     <p>© <span id="year"></span> T&T Beauty Supply. All rights reserved.</p>
   </footer>
 
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your Shopping Bag</h2>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+      <p>Subtotal: <strong id="cartSubtotal">$0.00</strong></p>
+      <button id="checkoutButton" class="primary-button">
+        PROCEED TO CHECKOUT
+      </button>
+      <p>Checkout and payment options will be enabled after secure setup.</p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
 </body>
 </html>
