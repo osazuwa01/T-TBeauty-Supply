@@ -4,144 +4,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#552541">
+  <meta name="description" content="T&T Beauty Supply administrator dashboard.">
   <title>T&T Beauty Supply | Admin Dashboard</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 
 <body>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
 
-    <img
-      src="images/Elegant Pink and Indigo Face Logo.png"
-      alt="T&T Beauty Supply"
-      class="brand-logo"
-    >
+    <a href="index.html" aria-label="T&T Beauty Supply">
+      <img
+        src="images/Elegant Pink and Indigo Face Logo.png"
+        alt="T&T Beauty Supply Logo"
+        class="brand-logo"
+      >
+    </a>
 
-    <nav>
+    <nav aria-label="Admin navigation">
       <a href="#dashboard" class="nav-link active">Dashboard</a>
       <a href="#inventory" class="nav-link">Inventory</a>
       <a href="#add-product" class="nav-link">Add Product</a>
       <a href="#orders" class="nav-link">Orders</a>
-      <a href="index.html" class="nav-link">View Store</a>
     </nav>
 
-    <!-- SIDEBAR FOOTER -->
     <div class="sidebar-footer">
-
       <p class="sidebar-note">
-        T&T Beauty Supply<br>
-        Management Panel
+        T&T BEAUTY SUPPLY<br>
+        Administrator Portal
       </p>
 
-      <button
-        type="button"
-        id="logoutBtn"
-        class="logout-btn"
-        hidden
-      >
-        <span aria-hidden="true">↪</span>
-        Logout
+      <button type="button" class="logout-btn" id="logoutBtn" hidden>
+        ↪ Logout
       </button>
-
     </div>
 
   </aside>
 
-  <!-- MAIN ADMIN AREA -->
+
   <main class="admin-main">
 
-    <!-- LOGIN AND PASSWORD RECOVERY -->
+    <!-- LOGIN -->
     <section id="loginSection" class="admin-panel">
 
-      <!-- LOGIN VIEW -->
-      <div id="loginView">
+      <div class="panel-heading">
+        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+        <h2>Welcome Back</h2>
+        <p>Sign in to manage your T&T Beauty Supply store.</p>
+      </div>
 
-        <h2>Administrator Login</h2>
-        <p>Sign in to manage T&T Beauty Supply.</p>
+      <div id="loginView">
 
         <form id="loginForm">
 
-          <div class="form-group">
-            <label for="adminEmail">Email Address</label>
-            <input
-              type="email"
-              id="adminEmail"
-              placeholder="Enter administrator email"
-              required
-            >
-          </div>
+          <div class="form-grid">
 
-          <div class="form-group">
-            <label for="adminPassword">Password</label>
-            <input
-              type="password"
-              id="adminPassword"
-              placeholder="Enter your password"
-              required
-            >
+            <div class="form-group full-width">
+              <label for="adminEmail">Administrator Email</label>
+              <input
+                type="email"
+                id="adminEmail"
+                autocomplete="username"
+                placeholder="Enter administrator email"
+                required
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="adminPassword">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              >
+            </div>
+
           </div>
 
           <div class="form-actions">
-
-            <button type="submit" class="save-button">
-              Sign In
-            </button>
-
-            <button
-              type="button"
-              id="forgotPassword"
-              class="secondary-button"
-            >
-              Forgot Password?
-            </button>
-
+            <button type="submit" class="save-button">SIGN IN</button>
           </div>
 
           <p id="loginMessage" role="status"></p>
+
+          <p style="margin-top:15px">
+            <button type="button" id="forgotPassword" class="secondary-button">
+              Forgot Password?
+            </button>
+          </p>
 
         </form>
 
       </div>
 
-      <!-- PASSWORD RECOVERY VIEW -->
+
+      <!-- PASSWORD RESET -->
       <div id="resetView" hidden>
 
-        <h2>Reset Your Password</h2>
-
-        <p>
-          Enter your administrator email address.
-          We will send you a password recovery link.
-        </p>
+        <div class="panel-heading">
+          <h2>Reset Password</h2>
+          <p>Enter your administrator email to receive a reset link.</p>
+        </div>
 
         <form id="resetForm">
 
           <div class="form-group">
-            <label for="resetEmail">Email Address</label>
-
+            <label for="resetEmail">Administrator Email</label>
             <input
               type="email"
               id="resetEmail"
-              placeholder="Enter your email address"
+              placeholder="Enter your email"
               required
             >
           </div>
 
           <div class="form-actions">
+            <button type="button" id="backToLogin" class="secondary-button">
+              BACK TO LOGIN
+            </button>
 
             <button type="submit" class="save-button">
-              Send Reset Link
+              SEND RESET LINK
             </button>
-
-            <button
-              type="button"
-              id="backToLogin"
-              class="secondary-button"
-            >
-              Back to Login
-            </button>
-
           </div>
 
           <p id="resetMessage" role="status"></p>
@@ -152,22 +139,29 @@
 
     </section>
 
+
     <!-- DASHBOARD HEADER -->
     <header class="admin-header">
 
       <div>
         <p class="eyebrow">STORE MANAGEMENT</p>
         <h1>Admin Dashboard</h1>
-        <p>Manage your products and inventory.</p>
+        <p>Manage your products, inventory and store activity.</p>
       </div>
 
-      <a href="index.html" class="view-store">
-        View Website ↗
+      <a
+        href="index.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="view-store"
+      >
+        VIEW WEBSITE ↗
       </a>
 
     </header>
 
-    <!-- DASHBOARD STATISTICS -->
+
+    <!-- STATISTICS -->
     <section id="dashboard">
 
       <div class="stats-grid">
@@ -196,15 +190,14 @@
 
     </section>
 
-    <!-- ADD PRODUCT -->
-    <section class="admin-panel" id="add-product">
+
+    <!-- ADD / EDIT PRODUCT -->
+    <section id="add-product" class="admin-panel">
 
       <div class="panel-heading">
-        <div>
-          <p class="eyebrow">PRODUCT MANAGEMENT</p>
-          <h2>Add New Product</h2>
-          <p>Enter your product details below.</p>
-        </div>
+        <p class="eyebrow">PRODUCT MANAGEMENT</p>
+        <h2>Add New Product</h2>
+        <p>Enter product information to manage your store inventory.</p>
       </div>
 
       <form id="productForm">
@@ -213,137 +206,106 @@
 
           <div class="form-group">
             <label for="productName">Product Name *</label>
-            <input
-              id="productName"
-              required
-              placeholder="e.g. Argan Oil Shampoo"
-            >
+            <input type="text" id="productName" required>
           </div>
 
           <div class="form-group">
-            <label for="productSku">Your SKU Code *</label>
-            <input
-              id="productSku"
-              required
-              placeholder="e.g. TT-SHAM-001"
-            >
+            <label for="productSku">SKU Code *</label>
+            <input type="text" id="productSku" required>
           </div>
 
           <div class="form-group">
             <label for="productCategory">Category *</label>
             <select id="productCategory" required>
-              <option value="">Select category</option>
-              <option>Hair Care</option>
-              <option>Hair Color</option>
-              <option>Wigs & Extensions</option>
-              <option>Styling Products</option>
-              <option>Makeup</option>
-              <option>Skin Care</option>
-              <option>Tools & Accessories</option>
+              <option value="">Select Category</option>
+              <option value="Hair Care">Hair Care</option>
+              <option value="Hair Color">Hair Color</option>
+              <option value="Wigs & Extensions">Wigs & Extensions</option>
+              <option value="Styling Products">Styling Products</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Skin Care">Skin Care</option>
+              <option value="Tools & Accessories">Tools & Accessories</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="productBrand">Brand</label>
-            <input
-              id="productBrand"
-              placeholder="Enter brand name"
-            >
+            <input type="text" id="productBrand">
           </div>
 
           <div class="form-group">
             <label for="buyingCost">Buying Cost ($)</label>
-            <input
-              id="buyingCost"
-              type="number"
-              min="0"
-              step="0.01"
-              placeholder="0.00"
-            >
+            <input type="number" id="buyingCost" min="0" step="0.01">
           </div>
 
           <div class="form-group">
             <label for="sellingPrice">Selling Price ($) *</label>
-            <input
-              id="sellingPrice"
-              type="number"
-              min="0"
-              step="0.01"
-              required
-              placeholder="0.00"
-            >
+            <input type="number" id="sellingPrice" min="0" step="0.01" required>
           </div>
 
           <div class="form-group">
             <label for="salePrice">Sale Price ($)</label>
-            <input
-              id="salePrice"
-              type="number"
-              min="0"
-              step="0.01"
-              placeholder="Optional"
-            >
+            <input type="number" id="salePrice" min="0" step="0.01">
           </div>
 
           <div class="form-group">
             <label for="stockQuantity">Stock Quantity *</label>
-            <input
-              id="stockQuantity"
-              type="number"
-              min="0"
-              step="1"
-              required
-              placeholder="0"
-            >
+            <input type="number" id="stockQuantity" min="0" step="1" required>
           </div>
 
           <div class="form-group">
-            <label for="lowStockLevel">Low Stock Alert At</label>
-            <input
-              id="lowStockLevel"
-              type="number"
-              min="0"
-              step="1"
-              value="5"
-            >
+            <label for="lowStockLevel">Low Stock Alert Level</label>
+            <input type="number" id="lowStockLevel" min="0" step="1" value="5">
+          </div>
+
+          <div class="form-group">
+            <label for="productWeightLb">Product Weight (lb)</label>
+            <input type="number" id="productWeightLb" min="0" step="0.01" placeholder="Example: 0.25">
+            <small style="color:#786c74">Required only when a customer chooses weight-based shipping. Enter the approximate weight of one item in pounds.</small>
           </div>
 
           <div class="form-group full-width">
-            <label for="productDescription">
-              Product Description
-            </label>
-
-            <textarea
-              id="productDescription"
-              rows="4"
-              placeholder="Describe your product..."
-            ></textarea>
+            <label for="productDescription">Product Description</label>
+            <textarea id="productDescription" rows="4"></textarea>
           </div>
 
+          <!-- IMAGE PATH -->
           <div class="form-group full-width">
-            <label for="productImage">Upload Product Image</label>
+
+            <label for="productImageUrl">Product Image Path</label>
 
             <input
-              id="productImage"
-              type="file"
-              accept="image/*"
+              type="text"
+              id="productImageUrl"
+              placeholder="images/lips-gloss.jpg"
+              autocomplete="off"
             >
+
+            <small style="color:#786c74">
+              Enter the relative path to an image inside your website folder.
+            </small>
 
             <div id="imagePreview" class="image-preview">
               Product image preview will appear here.
             </div>
+
           </div>
 
         </div>
 
+
         <div class="form-actions">
 
           <button type="reset" class="secondary-button">
-            Clear Form
+            CLEAR FORM
+          </button>
+
+          <button type="button" id="cancelEditButton" class="secondary-button" hidden>
+            CANCEL EDIT
           </button>
 
           <button type="submit" class="save-button">
-            Save Product
+            SAVE PRODUCT
           </button>
 
         </div>
@@ -354,22 +316,22 @@
 
     </section>
 
+
     <!-- INVENTORY -->
-    <section class="admin-panel" id="inventory">
+    <section id="inventory" class="admin-panel">
 
       <div class="panel-heading">
-        <div>
-          <p class="eyebrow">STOCK CONTROL</p>
-          <h2>Product Inventory</h2>
-          <p>Review and manage your products.</p>
-        </div>
+        <p class="eyebrow">STORE INVENTORY</p>
+        <h2>Product Inventory</h2>
+        <p>View, search, edit and manage your store products.</p>
       </div>
 
       <input
         type="search"
         id="inventorySearch"
         class="inventory-search"
-        placeholder="Search by product name or SKU..."
+        placeholder="Search product name or SKU..."
+        aria-label="Search inventory"
       >
 
       <div class="table-wrapper">
@@ -378,13 +340,13 @@
 
           <thead>
             <tr>
-              <th>Product</th>
+              <th>Product Name</th>
               <th>SKU</th>
               <th>Category</th>
               <th>Price</th>
               <th>Stock</th>
               <th>Status</th>
-              <th>Action</th>
+              <th>Actions</th>
             </tr>
           </thead>
 
@@ -400,21 +362,23 @@
 
     </section>
 
+
     <!-- ORDERS -->
-    <section class="admin-panel" id="orders">
+    <section id="orders" class="admin-panel">
 
       <div class="panel-heading">
-        <div>
-          <p class="eyebrow">CUSTOMER PURCHASES</p>
-          <h2>Orders</h2>
-          <p>Order management will be connected in a later step.</p>
-        </div>
+        <p class="eyebrow">ORDER MANAGEMENT</p>
+        <h2>Customer Orders</h2>
+        <p>Manage and review customer purchases.</p>
       </div>
 
-      <p class="orders-placeholder">
-        Orders will appear here after the store's checkout
-        and database are connected.
-      </p>
+      <div class="orders-placeholder">
+        <p><strong>Order management coming soon.</strong></p>
+        <p style="margin-top:8px">
+          Customer order processing will be available after checkout
+          and payment integration is completed.
+        </p>
+      </div>
 
     </section>
 

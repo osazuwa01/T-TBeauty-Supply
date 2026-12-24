@@ -19,11 +19,13 @@ import {
   orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+
 // ========================================
-// ADMINISTRATOR SETTINGS
+// ADMIN SETTINGS
 // ========================================
 
 const ADMIN_UID = "jJaQiGZzqgOMzXXVaOe6iBBUifk2";
+
 
 // ========================================
 // PAGE ELEMENTS
@@ -51,53 +53,82 @@ const inventoryTable = document.getElementById("inventoryTable");
 const inventorySearch = document.getElementById("inventorySearch");
 
 const formMessage = document.getElementById("formMessage");
-const productImage = document.getElementById("productImage");
+const productImageUrl = document.getElementById("productImageUrl");
 const imagePreview = document.getElementById("imagePreview");
 
+const cancelEditButton = document.getElementById("cancelEditButton");
+
 let products = [];
-let imagePreviewUrl = null;
+let editingProductId = null;
+
 
 // ========================================
-// ADMIN ACCESS CONTROL
+// AUTHORIZATION
 // ========================================
 
 function checkAdmin() {
-  return (
-    auth.currentUser &&
-    auth.currentUser.uid === ADMIN_UID
-  );
+  return auth.currentUser &&
+    auth.currentUser.uid === ADMIN_UID;
 }
+
 
 function updatePageAccess(isAdmin) {
-
   adminMain.classList.toggle("is-authenticated", isAdmin);
-
   loginSection.hidden = isAdmin;
-
   logoutBtn.hidden = !isAdmin;
-
 }
 
+
 // ========================================
-// ADMIN LOGIN
+// IMAGE PREVIEW
 // ========================================
 
-loginForm.addEventListener("submit", async (event) => {
+function showImagePreview(path) {
+  const imagePath = String(path || "").trim();
 
+  imagePreview.replaceChildren();
+
+  if (!imagePath) {
+    imagePreview.textContent =
+      "Product image preview will appear here.";
+    return;
+  }
+
+  const image = document.createElement("img");
+
+  image.alt = "Product image preview";
+  image.src = imagePath;
+  image.style.maxWidth = "180px";
+  image.style.maxHeight = "180px";
+  image.style.objectFit = "contain";
+
+  image.addEventListener("error", () => {
+    imagePreview.textContent =
+      "Image could not be found. Check the image path.";
+  }, { once: true });
+
+  imagePreview.appendChild(image);
+}
+
+
+productImageUrl.addEventListener("input", () => {
+  showImagePreview(productImageUrl.value);
+});
+
+
+// ========================================
+// LOGIN
+// ========================================
+
+loginForm.addEventListener("submit", async event => {
   event.preventDefault();
 
-  const email = document
-    .getElementById("adminEmail")
-    .value.trim();
-
-  const password = document
-    .getElementById("adminPassword")
-    .value;
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
 
   loginMessage.textContent = "Signing in...";
 
   try {
-
     const result = await signInWithEmailAndPassword(
       auth,
       email,
@@ -105,239 +136,128 @@ loginForm.addEventListener("submit", async (event) => {
     );
 
     if (result.user.uid !== ADMIN_UID) {
-
       await signOut(auth);
 
       loginMessage.textContent =
         "Access denied. This account is not an authorised administrator.";
-
-      return;
     }
 
-    loginMessage.textContent = "Login successful.";
-
   } catch (error) {
-
     console.error("Login error:", error);
-
     loginMessage.textContent =
       "Login failed. Check your email and password.";
-
   }
-
 });
 
+
 // ========================================
-// FORGOT PASSWORD
+// PASSWORD RESET
 // ========================================
 
 forgotPassword.addEventListener("click", () => {
-
-  const email = document
-    .getElementById("adminEmail")
-    .value.trim();
+  const email = document.getElementById("adminEmail").value.trim();
 
   if (!email) {
-
     loginMessage.textContent =
       "Please enter your administrator email first.";
-
-    document.getElementById("adminEmail").focus();
-
     return;
   }
 
   resetEmail.value = email;
-
   loginView.hidden = true;
   resetView.hidden = false;
 
   loginMessage.textContent = "";
   resetMessage.textContent = "";
-
 });
 
-// ========================================
-// SEND PASSWORD RESET EMAIL
-// ========================================
 
-resetForm.addEventListener("submit", async (event) => {
-
+resetForm.addEventListener("submit", async event => {
   event.preventDefault();
 
-  const email = resetEmail.value.trim();
-
-  resetMessage.textContent =
-    "Sending password reset email...";
+  resetMessage.textContent = "Sending password reset email...";
 
   try {
-
-    await sendPasswordResetEmail(auth, email);
+    await sendPasswordResetEmail(auth, resetEmail.value.trim());
 
     resetMessage.textContent =
-      "If an account exists for this email, a password reset link will be sent. Check your inbox and spam folder.";
+      "If an account exists for this email, a reset link will be sent. Check your inbox and spam folder.";
 
   } catch (error) {
-
     console.error("Password reset error:", error);
 
-    if (error.code === "auth/invalid-email") {
-
-      resetMessage.textContent =
-        "Please enter a valid email address.";
-
-    } else if (error.code === "auth/too-many-requests") {
-
-      resetMessage.textContent =
-        "Too many attempts. Please try again later.";
-
-    } else {
-
-      resetMessage.textContent =
-        "Could not send reset email. Please try again.";
-
-    }
-
+    resetMessage.textContent =
+      "Could not send reset email. Please check the email and try again.";
   }
-
 });
 
-// ========================================
-// BACK TO LOGIN
-// ========================================
 
 backToLogin.addEventListener("click", () => {
-
   resetView.hidden = true;
   loginView.hidden = false;
-
   resetMessage.textContent = "";
-  loginMessage.textContent = "";
-
 });
 
+
 // ========================================
-// ADMIN LOGOUT
+// LOGOUT
 // ========================================
 
 logoutBtn.addEventListener("click", async () => {
+  if (!checkAdmin()) return;
 
-  if (!checkAdmin()) {
-
-    alert("You are not authorised to perform this action.");
-
-    return;
-  }
-
-  const confirmed = confirm(
-    "Are you sure you want to log out of the admin dashboard?"
-  );
-
-  if (!confirmed) return;
-
-  logoutBtn.disabled = true;
-  logoutBtn.textContent = "Logging out...";
+  if (!confirm("Are you sure you want to log out?")) return;
 
   try {
-
     await signOut(auth);
-
-    products = [];
-
-    productForm.reset();
-
-    inventorySearch.value = "";
-
-    imagePreview.textContent =
-      "Product image preview will appear here.";
-
-    if (imagePreviewUrl) {
-      URL.revokeObjectURL(imagePreviewUrl);
-      imagePreviewUrl = null;
-    }
-
+    cancelEdit();
     loginForm.reset();
 
-    loginMessage.textContent =
-      "You have successfully logged out.";
-
   } catch (error) {
-
     console.error("Logout error:", error);
-
     alert("Logout failed. Please try again.");
-
-  } finally {
-
-    logoutBtn.disabled = false;
-    logoutBtn.innerHTML = "<span>↪</span> Logout";
-
   }
-
 });
 
-// ========================================
-// PRODUCT IMAGE PREVIEW
-// ========================================
-
-productImage.addEventListener("change", () => {
-
-  const file = productImage.files[0];
-
-  if (imagePreviewUrl) {
-    URL.revokeObjectURL(imagePreviewUrl);
-    imagePreviewUrl = null;
-  }
-
-  if (!file) {
-
-    imagePreview.textContent =
-      "Product image preview will appear here.";
-
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-
-    imagePreview.textContent =
-      "Please select a valid image file.";
-
-    productImage.value = "";
-
-    return;
-  }
-
-  imagePreviewUrl = URL.createObjectURL(file);
-
-  imagePreview.innerHTML = `
-    <img
-      src="${imagePreviewUrl}"
-      alt="Product preview"
-      style="
-        max-width:180px;
-        max-height:180px;
-        object-fit:contain;
-      "
-    >
-  `;
-
-});
 
 // ========================================
-// LOAD PRODUCTS FROM FIRESTORE
+// HTML ESCAPING
+// ========================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+
+// ========================================
+// PRICE
+// ========================================
+
+function getProductPrice(product) {
+  const sale = Number(product.salePrice || 0);
+
+  if (sale > 0) return sale;
+
+  return Number(product.sellingPrice ?? product.price ?? 0);
+}
+
+
+// ========================================
+// LOAD PRODUCTS
 // ========================================
 
 async function loadProducts() {
-
   if (!checkAdmin()) return;
 
   try {
-
     const snapshot = await getDocs(
-      query(
-        collection(db, "Products"),
-        orderBy("name")
-      )
+      query(collection(db, "Products"), orderBy("name"))
     );
 
     if (!checkAdmin()) return;
@@ -348,212 +268,121 @@ async function loadProducts() {
     }));
 
     renderInventory();
-
     updateDashboard();
 
   } catch (error) {
-
-    console.error("Could not load products:", error);
+    console.error("Product loading error:", error);
 
     inventoryTable.innerHTML = `
       <tr>
-        <td colspan="7">
-          Unable to load products. Check Firebase connection and permissions.
-        </td>
+        <td colspan="7">Unable to load products. Check Firebase permissions.</td>
       </tr>
     `;
-
   }
-
 }
 
+
 // ========================================
-// DISPLAY PRODUCT INVENTORY
+// INVENTORY
 // ========================================
 
 function renderInventory() {
-
-  const search = inventorySearch.value.toLowerCase();
+  const search = inventorySearch.value.trim().toLowerCase();
 
   const filtered = products.filter(product =>
-
     (product.name || "").toLowerCase().includes(search) ||
-
     (product.sku || "").toLowerCase().includes(search)
-
   );
 
   if (!filtered.length) {
-
     inventoryTable.innerHTML = `
-      <tr>
-        <td colspan="7">No products found.</td>
-      </tr>
+      <tr><td colspan="7">No products found.</td></tr>
     `;
-
     return;
   }
 
   inventoryTable.innerHTML = filtered.map(product => {
-
     const stock = Number(product.stockQuantity || 0);
-
     const threshold = Number(product.lowStockLevel || 5);
 
     let status = "In Stock";
+    let statusClass = "in-stock";
 
     if (stock === 0) {
-
       status = "Out of Stock";
-
+      statusClass = "out-of-stock";
     } else if (stock <= threshold) {
-
       status = "Low Stock";
-
+      statusClass = "low-stock";
     }
-
-    const price = Number(product.salePrice) > 0
-      ? Number(product.salePrice)
-      : Number(product.sellingPrice || product.price || 0);
 
     return `
       <tr>
-
-        <td>${escapeHTML(product.name || "")}</td>
-
-        <td>${escapeHTML(product.sku || "")}</td>
-
-        <td>${escapeHTML(product.category || "")}</td>
-
-        <td>$${price.toFixed(2)}</td>
-
+        <td>${escapeHTML(product.name)}</td>
+        <td>${escapeHTML(product.sku)}</td>
+        <td>${escapeHTML(product.category)}</td>
+        <td>$${getProductPrice(product).toFixed(2)}</td>
         <td>${stock}</td>
-
-        <td>${status}</td>
-
+        <td><span class="status ${statusClass}">${status}</span></td>
         <td>
+          <button
+            type="button"
+            class="table-action"
+            data-edit="${escapeHTML(product.id)}"
+          >Edit</button>
 
           <button
             type="button"
             class="table-action"
-            data-edit="${product.id}"
-          >
-            Edit
-          </button>
-
-          <button
-            type="button"
-            class="table-action"
-            data-delete="${product.id}"
-          >
-            Delete
-          </button>
-
+            data-delete="${escapeHTML(product.id)}"
+          >Delete</button>
         </td>
-
       </tr>
     `;
-
   }).join("");
-
 }
 
-// ========================================
-// PROTECT DISPLAYED TEXT
-// ========================================
 
-function escapeHTML(value) {
+inventorySearch.addEventListener("input", renderInventory);
 
-  return String(value).replace(/[&<>"']/g, character => ({
-
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-
-  })[character]);
-
-}
 
 // ========================================
-// UPDATE DASHBOARD STATISTICS
+// DASHBOARD STATISTICS
 // ========================================
 
 function updateDashboard() {
-
   document.getElementById("totalProducts").textContent =
     products.length;
 
   document.getElementById("inStock").textContent =
-
     products.filter(product =>
-
       Number(product.stockQuantity) >
       Number(product.lowStockLevel || 5)
-
     ).length;
 
   document.getElementById("lowStock").textContent =
-
     products.filter(product =>
-
       Number(product.stockQuantity) > 0 &&
-
       Number(product.stockQuantity) <=
       Number(product.lowStockLevel || 5)
-
     ).length;
 
   document.getElementById("outOfStock").textContent =
-
     products.filter(product =>
-
       Number(product.stockQuantity) === 0
-
     ).length;
-
 }
 
+
 // ========================================
-// SAVE NEW PRODUCT
+// PRODUCT FORM DATA
 // ========================================
 
-productForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  if (!checkAdmin()) {
-
-    formMessage.textContent =
-      "Access denied. Please sign in as administrator.";
-
-    return;
-  }
-
-  const sku = document
-    .getElementById("productSku")
-    .value.trim();
-
-  const duplicateSku = products.some(product =>
-
-    product.sku?.toLowerCase() === sku.toLowerCase()
-
-  );
-
-  if (duplicateSku) {
-
-    formMessage.textContent =
-      "This SKU already exists. Please use a unique SKU.";
-
-    return;
-  }
-
-  const product = {
-
+function getProductFormData() {
+  return {
     name: document.getElementById("productName").value.trim(),
 
-    sku,
+    sku: document.getElementById("productSku").value.trim(),
 
     category: document.getElementById("productCategory").value,
 
@@ -579,157 +408,252 @@ productForm.addEventListener("submit", async (event) => {
       document.getElementById("lowStockLevel").value || 5
     ),
 
-    description: document
-      .getElementById("productDescription")
-      .value.trim(),
+    weightLb: Number(
+      document.getElementById("productWeightLb").value || 0
+    ),
 
-    isActive: true,
+    description: document.getElementById("productDescription").value.trim(),
 
-    createdAt: new Date()
-
+    imageUrl: productImageUrl.value.trim()
   };
+}
+
+
+// ========================================
+// RESET FORM
+// ========================================
+
+function cancelEdit() {
+  editingProductId = null;
+
+  productForm.reset();
+
+  productImageUrl.value = "";
+  showImagePreview("");
+
+  cancelEditButton.hidden = true;
+
+  productForm.querySelector('[type="submit"]').textContent =
+    "SAVE PRODUCT";
+
+  document.querySelector(
+    "#add-product .panel-heading h2"
+  ).textContent = "Add New Product";
+
+  formMessage.textContent = "";
+}
+
+
+cancelEditButton.addEventListener("click", cancelEdit);
+
+
+// ========================================
+// ADD OR UPDATE PRODUCT
+// ========================================
+
+productForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!checkAdmin()) {
+    formMessage.textContent = "Administrator access required.";
+    return;
+  }
+
+  const product = getProductFormData();
+
+  if (
+    !product.name ||
+    !product.sku ||
+    !product.category ||
+    !Number.isFinite(product.sellingPrice) ||
+    product.sellingPrice < 0 ||
+    !Number.isFinite(product.stockQuantity) ||
+    product.stockQuantity < 0
+  ) {
+    formMessage.textContent =
+      "Please check the required fields and enter valid values.";
+    return;
+  }
+
+  const duplicate = products.some(item =>
+    item.sku?.toLowerCase() === product.sku.toLowerCase() &&
+    item.id !== editingProductId
+  );
+
+  if (duplicate) {
+    formMessage.textContent =
+      "This SKU already exists. Please use a unique SKU.";
+    return;
+  }
+
+  const saveButton = productForm.querySelector('[type="submit"]');
+
+  saveButton.disabled = true;
+  formMessage.textContent = "Saving product...";
 
   try {
+    if (editingProductId) {
 
-    await addDoc(
-      collection(db, "Products"),
-      product
-    );
+      await updateDoc(
+        doc(db, "Products", editingProductId),
+        product
+      );
 
-    formMessage.textContent =
-      "Product saved successfully!";
+      formMessage.textContent = "Product updated successfully!";
 
-    productForm.reset();
+    } else {
 
-    if (imagePreviewUrl) {
-      URL.revokeObjectURL(imagePreviewUrl);
-      imagePreviewUrl = null;
+      await addDoc(
+        collection(db, "Products"),
+        {
+          ...product,
+          isActive: true,
+          createdAt: new Date()
+        }
+      );
+
+      formMessage.textContent = "Product added successfully!";
     }
 
-    imagePreview.textContent =
-      "Product image preview will appear here.";
+    cancelEditButton.hidden = true;
+    editingProductId = null;
+
+    productForm.reset();
+    productImageUrl.value = "";
+    showImagePreview("");
+
+    saveButton.textContent = "SAVE PRODUCT";
+
+    document.querySelector(
+      "#add-product .panel-heading h2"
+    ).textContent = "Add New Product";
 
     await loadProducts();
 
   } catch (error) {
-
-    console.error("Save product error:", error);
+    console.error("Product save error:", error);
 
     formMessage.textContent =
-      "Could not save product. Check Firebase connection and permissions.";
-
+      "Could not save product. Please check Firebase permissions.";
+  } finally {
+    saveButton.disabled = false;
   }
-
 });
 
-// ========================================
-// SEARCH INVENTORY
-// ========================================
-
-inventorySearch.addEventListener("input", renderInventory);
 
 // ========================================
-// EDIT AND DELETE PRODUCTS
+// EDIT PRODUCT
 // ========================================
 
-inventoryTable.addEventListener("click", async (event) => {
+function editProduct(productId) {
+  const product = products.find(item => item.id === productId);
 
-  const button = event.target.closest("button");
-
-  if (!button) return;
-
-  if (!checkAdmin()) {
-
-    alert("You are not authorised to manage products.");
-
+  if (!product) {
+    alert("Product not found.");
     return;
   }
 
-  const editId = button.dataset.edit;
+  editingProductId = productId;
 
+  document.getElementById("productName").value =
+    product.name || "";
+
+  document.getElementById("productSku").value =
+    product.sku || "";
+
+  document.getElementById("productCategory").value =
+    product.category || "";
+
+  document.getElementById("productBrand").value =
+    product.brand || "";
+
+  document.getElementById("buyingCost").value =
+    product.buyingCost ?? "";
+
+  document.getElementById("sellingPrice").value =
+    product.sellingPrice ?? product.price ?? "";
+
+  document.getElementById("salePrice").value =
+    product.salePrice || "";
+
+  document.getElementById("stockQuantity").value =
+    product.stockQuantity ?? 0;
+
+  document.getElementById("lowStockLevel").value =
+    product.lowStockLevel ?? 5;
+
+  document.getElementById("productWeightLb").value =
+    product.weightLb ?? product.weight ?? "";
+
+  document.getElementById("productDescription").value =
+    product.description || "";
+
+  productImageUrl.value = product.imageUrl || "";
+
+  showImagePreview(product.imageUrl || "");
+
+  document.querySelector(
+    "#add-product .panel-heading h2"
+  ).textContent = "Edit Product";
+
+  productForm.querySelector('[type="submit"]').textContent =
+    "UPDATE PRODUCT";
+
+  cancelEditButton.hidden = false;
+
+  formMessage.textContent = `Editing: ${product.name}`;
+
+  document.getElementById("add-product").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+// ========================================
+// DELETE PRODUCT
+// ========================================
+
+inventoryTable.addEventListener("click", async event => {
+  const button = event.target.closest("button");
+
+  if (!button || !checkAdmin()) return;
+
+  const editId = button.dataset.edit;
   const deleteId = button.dataset.delete;
 
-  // EDIT PRODUCT PRICE
-
   if (editId) {
+    editProduct(editId);
+    return;
+  }
 
-    const product = products.find(item => item.id === editId);
-
-    if (!product) return;
-
-    const newPrice = prompt(
-      "Enter new selling price:",
-      product.sellingPrice
-    );
-
-    if (newPrice === null) return;
-
-    const price = Number(newPrice);
-
-    if (!Number.isFinite(price) || price < 0) {
-
-      alert("Please enter a valid price.");
-
+  if (deleteId) {
+    if (!confirm("Are you sure you want to delete this product?")) {
       return;
     }
 
     try {
+      await deleteDoc(doc(db, "Products", deleteId));
 
-      await updateDoc(
-        doc(db, "Products", editId),
-        {
-          sellingPrice: price
-        }
-      );
+      if (editingProductId === deleteId) {
+        cancelEdit();
+      }
 
       await loadProducts();
 
     } catch (error) {
-
-      console.error("Update error:", error);
-
-      alert("Could not update product.");
-
-    }
-
-  }
-
-  // DELETE PRODUCT
-
-  if (deleteId) {
-
-    const confirmed = confirm(
-      "Are you sure you want to delete this product?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-
-      await deleteDoc(
-        doc(db, "Products", deleteId)
-      );
-
-      await loadProducts();
-
-    } catch (error) {
-
       console.error("Delete error:", error);
-
       alert("Could not delete product.");
-
     }
-
   }
-
 });
 
+
 // ========================================
-// FIREBASE AUTHENTICATION STATUS
+// FIREBASE AUTHENTICATION
 // ========================================
 
-onAuthStateChanged(auth, async (user) => {
-
+onAuthStateChanged(auth, async user => {
   if (user && user.uid === ADMIN_UID) {
 
     updatePageAccess(true);
@@ -744,23 +668,19 @@ onAuthStateChanged(auth, async (user) => {
 
     products = [];
 
+    cancelEdit();
+
     inventoryTable.innerHTML = `
-      <tr>
-        <td colspan="7">Your products will appear here.</td>
-      </tr>
+      <tr><td colspan="7">Your products will appear here.</td></tr>
     `;
 
     updateDashboard();
 
     if (user) {
-
       loginMessage.textContent =
         "Access denied. Use the authorised administrator account.";
 
       await signOut(auth);
-
     }
-
   }
-
 });
