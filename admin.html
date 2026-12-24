@@ -7,17 +7,16 @@
   <title>T&T Beauty Supply | Admin Dashboard</title>
   <link rel="stylesheet" href="admin.css">
 </head>
+
 <body>
 
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a href="index.html" class="brand">
-        <img
-          src="./images/pink-logo.png"
-          alt="T&T Beauty Supply"
-          class="brand-logo"
-        >
-        <span>ADMIN</span>
-      </a>
+    <img
+      src="images/Elegant Pink and Indigo Face Logo.png"
+      alt="T&T Beauty Supply"
+      class="brand-logo"
+    >
 
     <nav>
       <a href="#dashboard" class="nav-link active">Dashboard</a>
@@ -27,41 +26,87 @@
       <a href="index.html" class="nav-link">View Store</a>
     </nav>
 
-    <p class="sidebar-note">T&T Beauty Supply<br>Management Panel</p>
+    <p class="sidebar-note">
+      T&T Beauty Supply<br>
+      Management Panel
+    </p>
   </aside>
 
+
+  <!-- MAIN ADMIN AREA -->
   <main class="admin-main">
+
+    <!-- ADMIN LOGIN -->
+    <section id="loginSection" class="admin-panel">
+      <h2>Administrator Login</h2>
+      <p>Sign in to manage T&T Beauty Supply.</p>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="adminEmail">Email Address</label>
+          <input type="email" id="adminEmail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required>
+        </div>
+
+        <button type="submit" class="save-button">
+          Sign In
+        </button>
+
+        <p id="loginMessage" role="status"></p>
+      </form>
+    </section>
+
+
+    <!-- DASHBOARD HEADER -->
     <header class="admin-header">
       <div>
         <p class="eyebrow">STORE MANAGEMENT</p>
         <h1>Admin Dashboard</h1>
         <p>Manage your products and inventory.</p>
       </div>
-      <a href="index.html" class="view-store">View Website ↗</a>
+
+      <a href="index.html" class="view-store">
+        View Website ↗
+      </a>
     </header>
 
+
+    <!-- DASHBOARD STATISTICS -->
     <section id="dashboard">
       <div class="stats-grid">
+
         <div class="stat-card">
           <span>Total Products</span>
           <strong id="totalProducts">0</strong>
         </div>
+
         <div class="stat-card">
           <span>In Stock</span>
           <strong id="inStock">0</strong>
         </div>
+
         <div class="stat-card">
           <span>Low Stock</span>
           <strong id="lowStock">0</strong>
         </div>
+
         <div class="stat-card">
           <span>Out of Stock</span>
           <strong id="outOfStock">0</strong>
         </div>
+
       </div>
     </section>
 
+
+    <!-- ADD PRODUCT -->
     <section class="admin-panel" id="add-product">
+
       <div class="panel-heading">
         <div>
           <p class="eyebrow">PRODUCT MANAGEMENT</p>
@@ -71,16 +116,19 @@
       </div>
 
       <form id="productForm">
+
         <div class="form-grid">
 
           <div class="form-group">
             <label for="productName">Product Name *</label>
-            <input id="productName" required placeholder="e.g. Argan Oil Shampoo">
+            <input id="productName" required
+              placeholder="e.g. Argan Oil Shampoo">
           </div>
 
           <div class="form-group">
             <label for="productSku">Your SKU Code *</label>
-            <input id="productSku" required placeholder="e.g. TT-SHAM-001">
+            <input id="productSku" required
+              placeholder="e.g. TT-SHAM-001">
           </div>
 
           <div class="form-group">
@@ -104,37 +152,44 @@
 
           <div class="form-group">
             <label for="buyingCost">Buying Cost ($)</label>
-            <input id="buyingCost" type="number" min="0" step="0.01" placeholder="0.00">
+            <input id="buyingCost" type="number"
+              min="0" step="0.01" placeholder="0.00">
           </div>
 
           <div class="form-group">
             <label for="sellingPrice">Selling Price ($) *</label>
-            <input id="sellingPrice" type="number" min="0" step="0.01" required placeholder="0.00">
+            <input id="sellingPrice" type="number"
+              min="0" step="0.01" required placeholder="0.00">
           </div>
 
           <div class="form-group">
             <label for="salePrice">Sale Price ($)</label>
-            <input id="salePrice" type="number" min="0" step="0.01" placeholder="Optional">
+            <input id="salePrice" type="number"
+              min="0" step="0.01" placeholder="Optional">
           </div>
 
           <div class="form-group">
             <label for="stockQuantity">Stock Quantity *</label>
-            <input id="stockQuantity" type="number" min="0" step="1" required placeholder="0">
+            <input id="stockQuantity" type="number"
+              min="0" step="1" required placeholder="0">
           </div>
 
           <div class="form-group">
             <label for="lowStockLevel">Low Stock Alert At</label>
-            <input id="lowStockLevel" type="number" min="0" step="1" value="5">
+            <input id="lowStockLevel" type="number"
+              min="0" step="1" value="5">
           </div>
 
           <div class="form-group full-width">
             <label for="productDescription">Product Description</label>
-            <textarea id="productDescription" rows="4" placeholder="Describe your product..."></textarea>
+            <textarea id="productDescription" rows="4"
+              placeholder="Describe your product..."></textarea>
           </div>
 
           <div class="form-group full-width">
             <label for="productImage">Upload Product Image</label>
             <input id="productImage" type="file" accept="image/*">
+
             <div id="imagePreview" class="image-preview">
               Product image preview will appear here.
             </div>
@@ -143,15 +198,24 @@
         </div>
 
         <div class="form-actions">
-          <button type="reset" class="secondary-button">Clear Form</button>
-          <button type="submit" class="save-button">Save Product</button>
+          <button type="reset" class="secondary-button">
+            Clear Form
+          </button>
+
+          <button type="submit" class="save-button">
+            Save Product
+          </button>
         </div>
 
         <p id="formMessage" role="status"></p>
+
       </form>
     </section>
 
+
+    <!-- PRODUCT INVENTORY -->
     <section class="admin-panel" id="inventory">
+
       <div class="panel-heading">
         <div>
           <p class="eyebrow">STOCK CONTROL</p>
@@ -180,6 +244,7 @@
               <th>Action</th>
             </tr>
           </thead>
+
           <tbody id="inventoryTable">
             <tr>
               <td colspan="7">Your products will appear here.</td>
@@ -187,9 +252,13 @@
           </tbody>
         </table>
       </div>
+
     </section>
 
+
+    <!-- ORDERS -->
     <section class="admin-panel" id="orders">
+
       <div class="panel-heading">
         <div>
           <p class="eyebrow">CUSTOMER PURCHASES</p>
@@ -197,13 +266,18 @@
           <p>Order management will be connected in a later step.</p>
         </div>
       </div>
+
       <p class="orders-placeholder">
         Orders will appear here after the store's checkout and database are connected.
       </p>
+
     </section>
 
   </main>
 
+
+  <!-- ADMIN JAVASCRIPT -->
   <script type="module" src="admin.js"></script>
+
 </body>
 </html>
