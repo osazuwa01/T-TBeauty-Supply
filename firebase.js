@@ -6,7 +6,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC5xYip1zAZBoIEQql-VyiYkeB05mD7QRM",
+  apiKey: "AIzaSyC5xYip1zAZBoIEQql-VyiYkeBO5mD7QRM",
   authDomain: "tandt-beauty-supply.firebaseapp.com",
   projectId: "tandt-beauty-supply",
   storageBucket: "tandt-beauty-supply.firebasestorage.app",
