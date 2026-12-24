@@ -455,3 +455,16 @@ td {
     width: 100%;
   }
 }
+.brand-logo {
+    display: block;
+    width: 150px;
+    height: 65px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .brand-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+  }
